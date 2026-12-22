@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dual-Arm Teleoperation in Simulation · Harish Pravin</title>
+<meta name="description" content="A real-time simulation in NVIDIA Isaac Sim with a UR5e and a Franka Panda at a shared table, controlled live with two iPhones and an iPad. Simulation only so far.">
+<meta name="author" content="Harish Pravin">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f2f1ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20fill='%23f2f1ec'/%3E%3Crect%20x='1.5'%20y='1.5'%20width='29'%20height='29'%20fill='none'%20stroke='%231d1c19'%20stroke-width='1.5'/%3E%3Cpath%20d='M6%209v14M14%209v14M6%2016h8M18%2023V9h4.5a3.5%203.5%200%200%201%200%207H18'%20fill='none'%20stroke='%231d1c19'%20stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://harishpravin.com/dual-arm.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://harishpravin.com/dual-arm.html">
+<meta property="og:title" content="Dual-Arm Teleoperation in Simulation · Harish Pravin">
+<meta property="og:description" content="A real-time simulation in NVIDIA Isaac Sim with a UR5e and a Franka Panda at a shared table, controlled live with two iPhones and an iPad. Simulation only so far.">
+<meta property="og:image" content="https://harishpravin.com/img/dual-arm-1600.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="Two simulated robot arms at a table. The Franka Panda on the left holds out a long green block and the UR5e on the right reaches in to take it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dual-Arm Teleoperation in Simulation · Harish Pravin">
+<meta name="twitter:description" content="A real-time simulation in NVIDIA Isaac Sim with a UR5e and a Franka Panda at a shared table, controlled live with two iPhones and an iPad. Simulation only so far.">
+<meta name="twitter:image" content="https://harishpravin.com/img/dual-arm-1600.jpg">
+<meta name="twitter:image:alt" content="Two simulated robot arms at a table. The Franka Panda on the left holds out a long green block and the UR5e on the right reaches in to take it.">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap site-top">
+  <nav aria-label="Site">
+    <a class="home" href="index.html">Harish Pravin</a>
+    <a class="all" href="index.html#projects">All projects</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+
+<article class="project" id="dual-arm" aria-labelledby="dual-arm-h">
+  <h1 class="proj-h" id="dual-arm-h"><span class="num">03</span> Dual-Arm Teleoperation in Simulation</h1>
+  <p class="meta">MIT LEAP Group · Supervised by Dr. Rolando Bautista Montesano and Dr. John Liu · 2026 to present</p>
+  <p class="status">Simulation only so far</p>
+
+  <figure class="fig hero">
+    <video id="clip" autoplay muted loop playsinline controls preload="metadata" poster="img/dual-arm-poster.jpg" width="1600" height="828" aria-label="Looping clip in two synced halves. On the left, two simulated robot arms at a table stack colored blocks. On the right, the desk seen from above: the operator drives with a phone in each hand, then taps blocks on an iPad while driving with one phone.">
+      <source src="img/dual-arm.mp4" type="video/mp4">
+    </video>
+    <figcaption class="with-times">
+      <div><span class="fno">Fig. 3.1</span>One take at real speed. On the left is the simulation in NVIDIA Isaac Sim. On the right are the phones and the iPad, with the iPad's screen mirrored on the monitor behind it.</div>
+      <ul class="times" aria-label="Jump to a time in the video">
+        <li><a href="img/dual-arm.mp4#t=0" data-t="0">0:00 One phone per arm</a></li>
+        <li><a href="img/dual-arm.mp4#t=32" data-t="32">0:32 Tapping the iPad</a></li>
+        <li><a href="img/dual-arm.mp4#t=64" data-t="64">1:04 The handoff</a></li>
+      </ul>
+    </figcaption>
+  </figure>
+
+  <p>This is a continuation of my <a href="teleoperation.html">teleoperation framework</a>, where one person drives a real UR5e by moving a phone, and over 100 people have used it. That was one phone and one arm, so the next objective was how to control two arms, and they aren't even the same robot. For easier development, I built a real-time simulation in NVIDIA Isaac Sim with a UR5e and a Franka Panda sharing a table, and I control both of them live with two iPhones and an iPad.</p>
+
+  <h2>One person, two arms</h2>
+  <p>There's one main question that guides this research. What's the best way for one person to control two different arms at once? You have two hands, so the obvious answer is one per arm. However, I found it really difficult to split my attention between two claws the entire time. The other option is to drive one arm yourself and let the other work semi-autonomously.</p>
+  <p>I don't really know which is better yet. The sim does both, and you can switch between them in the middle of a task.</p>
+
+  <h2>Driving both by hand</h2>
+  <p>The clip starts with a phone in each hand, and it's the same idea as the teleoperation framework. The app uses ARKit to track the phone and streams its 6-DoF pose over UDP at about 60 Hz. The only main difference is that each phone is designated to the left or right arm.</p>
+
+  <h2>Handing one over</h2>
+  <p>Then I put the left phone down, and the Panda switches to the iPad. The iPad shows the table in 3D on a webpage and is intended to guide the user as another view if they aren't in the same room as the robot arms. When I tap a block, the Panda picks it up, and I can tap locations for the Panda to place the block. All of this can happen while I drive the UR5e. The user also gets full control to pan the camera around and see multiple views to make tasks easier.</p>
+  <p>One problem is that two arms at one table can get in each other's way. When the UR5e gets too close, the Panda stops and waits for it to leave.</p>
+
+  <h2>Handing a block over</h2>
+  <p>What if you wanted to grab something from one side of the table and do a task on the other? You could manually grab an object, place it on the table, and then pick it up with the other arm. Instead, I created a handoff sequence. The Panda can automatically grab a block on command, and then tapping the UR5e robot on the iPad initiates the handoff. I then drive the UR5e and grab it, and the Panda only lets go after it senses a steady grip from the other arm. All of this is contact physics, so the blocks are held by friction only.</p>
+
+  <figure class="fig">
+    <video autoplay muted loop playsinline preload="metadata" poster="img/dual-arm-handoff-poster.jpg" width="1280" height="720" aria-label="Looping clip: the Panda holds out a green block, the UR5e moves in and grips the other end, then the Panda opens its gripper and backs away.">
+      <source src="img/dual-arm-handoff.mp4" type="video/mp4">
+    </video>
+    <figcaption><span class="fno">Fig. 3.2</span>The handoff at real speed. The UR5e is driven by phone and the Panda lets go on its own.</figcaption>
+  </figure>
+
+  <h2>What's next</h2>
+  <p>This is simulation only so far, and the obvious next step is to test it on the real robots. I also would need to gather measured results to see if users like manual control on both robots, semi-autonomous control on one, or a combination of both with maybe even automated control on both robots.</p>
+  <p>In a simulation, we already know what all the objects are and where they are located. The next challenge is detecting these objects in real life using RealSense cameras and acting upon that information accordingly.</p>
+
+  <p class="small-print">Isaac Sim, Python, Swift, ARKit, JavaScript, UDP, Bonjour, Ubuntu, RTX 5080</p>
+</article>
+
+<nav class="pager" aria-label="More projects">
+  <a class="prev" href="teleoperation.html" rel="prev"><span class="dir">Previous</span> <span class="name">02 Teleoperation Framework</span></a>
+  <a class="all" href="index.html#projects">All projects</a>
+  <a class="next" href="magnetic-feet.html" rel="next"><span class="dir">Next</span> <span class="name">04 Humanoid High Traction Magnetic Feet</span></a>
+</nav>
+
+</main>
+
+<footer class="wrap foot">
+  <div class="foot-in">
+  <p>Harish Pravin</p>
+  <ul class="contact">
+    <li><a href="mailto:harish2pravin@gmail.com">harish2pravin@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/harish-mit">LinkedIn</a></li>
+    <li><a href="https://github.com/harivin">GitHub</a></li>
+  </ul>
+  <p class="updated">Last updated December 2026</p>
+  </div>
+</footer>
+<script>
+// The times beside the caption jump the video to that point. Without this script they open the video file at that time.
+(function () {
+  var v = document.getElementById('clip');
+  if (!v) return;
+  document.querySelectorAll('.times a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      v.currentTime = Number(a.dataset.t);
+      var p = v.play();
+      if (p) p.catch(function () {});
+      v.scrollIntoView({ block: 'nearest' });
+    });
+  });
+})();
+// Plays clean like the short clips. Controls appear on hover or keyboard focus, and stay up while paused. Touch screens keep the built-in tap controls.
+(function () {
+  var v = document.getElementById('clip');
+  if (!v || !window.matchMedia('(hover: hover)').matches) return;
+  var over = false, focused = false;
+  function sync() { v.controls = over || focused || v.paused; }
+  v.tabIndex = 0;
+  v.controls = false;
+  v.addEventListener('mouseenter', function () { over = true; sync(); });
+  v.addEventListener('mouseleave', function () { over = false; sync(); });
+  v.addEventListener('focus', function () { focused = v.matches(':focus-visible'); sync(); });
+  v.addEventListener('blur', function () { focused = false; sync(); });
+  v.addEventListener('play', sync);
+  v.addEventListener('pause', sync);
+})();
+</script>
+</body>
+</html>
