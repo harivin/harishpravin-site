@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Octocanum Drivetrain · Harish Pravin</title>
+<meta name="description" content="A parallel-plate mecanum drivetrain with four deployable traction wheels, so the robot could switch between holonomic and tank drive mid-match. High school work for FIRST Tech Challenge Team 12791 Iterative Intentions.">
+<meta name="author" content="Harish Pravin">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f2f1ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20fill='%23f2f1ec'/%3E%3Crect%20x='1.5'%20y='1.5'%20width='29'%20height='29'%20fill='none'%20stroke='%231d1c19'%20stroke-width='1.5'/%3E%3Cpath%20d='M6%209v14M14%209v14M6%2016h8M18%2023V9h4.5a3.5%203.5%200%200%201%200%207H18'%20fill='none'%20stroke='%231d1c19'%20stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://harishpravin.com/octocanum.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://harishpravin.com/octocanum.html">
+<meta property="og:title" content="Octocanum Drivetrain · Harish Pravin">
+<meta property="og:description" content="A parallel-plate mecanum drivetrain with four deployable traction wheels, so the robot could switch between holonomic and tank drive mid-match. High school work for FIRST Tech Challenge Team 12791 Iterative Intentions.">
+<meta property="og:image" content="https://harishpravin.com/img/octocanum-full.jpg">
+<meta property="og:image:width" content="1384">
+<meta property="og:image:height" content="1038">
+<meta property="og:image:alt" content="Render of the octocanum drivetrain.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Octocanum Drivetrain · Harish Pravin">
+<meta name="twitter:description" content="A parallel-plate mecanum drivetrain with four deployable traction wheels, so the robot could switch between holonomic and tank drive mid-match. High school work for FIRST Tech Challenge Team 12791 Iterative Intentions.">
+<meta name="twitter:image" content="https://harishpravin.com/img/octocanum-full.jpg">
+<meta name="twitter:image:alt" content="Render of the octocanum drivetrain.">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap site-top">
+  <nav aria-label="Site">
+    <a class="home" href="index.html">Harish Pravin</a>
+    <a class="all" href="index.html#projects">All projects</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+
+<article class="project" id="octocanum" aria-labelledby="octocanum-h">
+  <h1 class="proj-h" id="octocanum-h"><span class="num">04</span> Octocanum Drivetrain</h1>
+  <p class="meta">High school · FIRST Tech Challenge Team 12791 Iterative Intentions · POWERPLAY season, 2022 to 2023</p>
+
+  <figure class="fig hero cut">
+    <img src="img/octocanum-full.jpg" width="1384" height="1038" loading="eager" fetchpriority="high"
+         alt="Render of the octocanum drivetrain: two side plates with a mecanum wheel and a traction wheel at each corner, and four drive motors across the middle.">
+    <figcaption><span class="fno">Fig. 4.1</span>The whole drivetrain.</figcaption>
+  </figure>
+
+  <p>A parallel-plate mecanum drivetrain with four deployable traction wheels, so the robot could switch between holonomic and tank drive mid-match. Mecanum gives agility and omnidirectional movement; the traction wheels give grip and acceleration when pushing or driving straight under load. The <a href="https://grabcad.com/library/ftc-octocanum-dt-1">CAD is on GrabCAD</a>.</p>
+
+  <p>Each mecanum wheel sits in a pod with a 2 in traction wheel on the same arm. A servo pushes the arm down through a link to put the traction wheel on the ground and lift the mecanum off it. The linkage locks at the deployed position, so the servos don't have to hold the robot's weight while it drives.</p>
+
+  <figure class="fig cut">
+    <img src="img/octocanum-sketch.png" width="1634" height="745" loading="lazy" decoding="async"
+         alt="2D CAD layout sketch of one side: the plate outline, two large wheel circles at the ends, two smaller wheel circles below the plate edge, belt runs between them, and two servo outlines at the top with links down to the small wheels.">
+    <figcaption><span class="fno">Fig. 4.2</span>The layout sketch for one side.</figcaption>
+  </figure>
+
+  <p>There were two versions. The first was 18 in and carried its mass too high, and the footprint was hard to maneuver. The second is 16 in and lighter, with the motors laid out evenly. It runs 19.2:1 motors belted 25:23 for speed.</p>
+
+  <figure class="fig cut">
+    <img src="img/octocanum-v1-side.png" width="1911" height="525" loading="lazy" decoding="async"
+         alt="CAD side view of the first version with the belts hidden: solid arms from each mecanum wheel to a traction wheel, and two servos at the top with links to the arms.">
+    <figcaption><span class="fno">Fig. 4.3</span>One side of the first version, with the belts hidden.</figcaption>
+  </figure>
+
+  <figure class="fig cut">
+    <img src="img/octocanum-side.png" width="1663" height="546" loading="lazy" decoding="async"
+         alt="CAD side view of the second version with the outer plate hidden: a mecanum wheel at each end, a smaller traction wheel inboard of each on a pocketed arm, two servos at the top with links down to the arms, and drive belts.">
+    <figcaption><span class="fno">Fig. 4.4</span>One side of the second version, with the outer plate hidden.</figcaption>
+  </figure>
+
+  <p>The main change in the second pod is a coaxial pivot. The pod plates pivot on a large bearing around the drive pulley itself, so the belt can run outside the plates and still drive the wheel inside them. With a belt in place of gears, the motors could also sit far from the pods.</p>
+
+  <div class="fig-row">
+    <figure class="fig cut">
+      <img src="img/octocanum-v1-pod.png" width="946" height="870" loading="lazy" decoding="async"
+           alt="CAD of the first wheel pod: a mecanum wheel with a large gear on it and a traction wheel, joined by two solid plates.">
+      <figcaption><span class="fno">Fig. 4.5</span>The first pod. The drive gear sits between the pod plates.</figcaption>
+    </figure>
+    <figure class="fig cut">
+      <img src="img/octocanum-v2-pod.png" width="922" height="848" loading="lazy" decoding="async"
+           alt="CAD of the second wheel pod: a mecanum wheel and a traction wheel joined by pocketed plates, with a belt between them.">
+      <figcaption><span class="fno">Fig. 4.6</span>The second pod. The drive pulley sits outside the plates, on the pivot axis.</figcaption>
+    </figure>
+  </div>
+
+  <p>It was built and ran on the robot that competed at the 2023 FIRST Championship.</p>
+</article>
+
+<nav class="pager" aria-label="More projects">
+  <a class="prev" href="magnetic-feet.html" rel="prev"><span class="dir">Previous</span> <span class="name">03 Humanoid High Traction Magnetic Feet</span></a>
+  <a class="all" href="index.html#projects">All projects</a>
+</nav>
+
+</main>
+
+<footer class="wrap foot">
+  <div class="foot-in">
+  <p>Harish Pravin</p>
+  <ul class="contact">
+    <li><a href="mailto:harish2pravin@gmail.com">harish2pravin@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/harish-mit">LinkedIn</a></li>
+    <li><a href="https://github.com/harivin">GitHub</a></li>
+  </ul>
+  <p class="updated">Last updated December 2026</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humanoid High Traction Magnetic Feet · Harish Pravin</title>
+<meta name="description" content="Custom high-traction treaded feet for a Unitree R1 humanoid, with servo-actuated magnets that add traction on steel. Designed and built at MIT's d'Arbeloff Lab, in progress.">
+<meta name="author" content="Harish Pravin">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f2f1ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20fill='%23f2f1ec'/%3E%3Crect%20x='1.5'%20y='1.5'%20width='29'%20height='29'%20fill='none'%20stroke='%231d1c19'%20stroke-width='1.5'/%3E%3Cpath%20d='M6%209v14M14%209v14M6%2016h8M18%2023V9h4.5a3.5%203.5%200%200%201%200%207H18'%20fill='none'%20stroke='%231d1c19'%20stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://harishpravin.com/magnetic-feet.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://harishpravin.com/magnetic-feet.html">
+<meta property="og:title" content="Humanoid High Traction Magnetic Feet · Harish Pravin">
+<meta property="og:description" content="Custom high-traction treaded feet for a Unitree R1 humanoid, with servo-actuated magnets that add traction on steel. Designed and built at MIT's d'Arbeloff Lab, in progress.">
+<meta property="og:image" content="https://harishpravin.com/img/feet-on-r1-1600.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Close-up of both treaded feet under a Unitree R1, with their wiring.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Humanoid High Traction Magnetic Feet · Harish Pravin">
+<meta name="twitter:description" content="Custom high-traction treaded feet for a Unitree R1 humanoid, with servo-actuated magnets that add traction on steel. Designed and built at MIT's d'Arbeloff Lab, in progress.">
+<meta name="twitter:image" content="https://harishpravin.com/img/feet-on-r1-1600.jpg">
+<meta name="twitter:image:alt" content="Close-up of both treaded feet under a Unitree R1, with their wiring.">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap site-top">
+  <nav aria-label="Site">
+    <a class="home" href="index.html">Harish Pravin</a>
+    <a class="all" href="index.html#projects">All projects</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+
+<article class="project" id="feet" aria-labelledby="feet-h">
+  <h1 class="proj-h" id="feet-h"><span class="num">03</span> Humanoid High Traction Magnetic Feet</h1>
+  <p class="meta">d'Arbeloff Lab, Prof. Harry Asada · 2026 to present</p>
+  <p class="status">In progress, both feet built</p>
+
+  <figure class="fig hero">
+    <img src="img/feet-on-r1-1600.jpg"
+         srcset="img/feet-on-r1-800.jpg 800w, img/feet-on-r1-1600.jpg 1600w"
+         sizes="(min-width: 864px) 800px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 32px)"
+         width="1600" height="900" loading="eager" fetchpriority="high"
+         alt="Close-up of the R1 standing on both feet: each is a black tread belt inside a frame of lightened aluminum plates, with a motor controller and a small control board wired on top at the front.">
+    <figcaption><span class="fno">Fig. 3.1</span>Both feet on the R1, wired up. Each foot weighs 2.5 kg.</figcaption>
+  </figure>
+
+  <p>Humanoid robots keep improving, but one of their most common flaws is in the legs and feet. They don't have the traction or the strength to get past the obstacles people deal with in a workplace.</p>
+
+  <p>The point of this project is to pair an automated crane with a humanoid on high-traction treaded feet, so the two can move heavy objects together. The test setup is a Unitree R1 and an overhead x, y, z gantry crane, which I also built, with a suspended swaying payload for humanoid grasp-and-position trials.</p>
+
+  <figure class="fig">
+    <img src="img/feet-gantry.jpg" width="1600" height="900" loading="lazy" decoding="async"
+         alt="An aluminum-extrusion gantry frame in the lab with a moving carriage on top, and the R1 humanoid standing under it on its treaded feet.">
+    <figcaption><span class="fno">Fig. 3.2</span>The gantry, with the R1 standing under it.</figcaption>
+  </figure>
+
+  <p>I designed and built the feet. Each one is a high-traction treaded drive base that mounts to the bottom of the R1 and runs off the R1's battery. The plates are custom waterjet aluminum, and a right-angle drive is packaged inside the track loop.</p>
+
+  <div class="fig-row">
+    <figure class="fig">
+      <video autoplay muted loop playsinline preload="metadata" poster="img/feet-driving-poster.jpg" width="720" height="1280" aria-label="Looping clip: a Unitree R1 humanoid stands on two treaded feet, which drive it forward and back on a floor mat.">
+        <source src="img/feet-driving.mp4" type="video/mp4">
+      </video>
+      <figcaption><span class="fno">Fig. 3.3</span>The R1 driving forward and back on the feet, on a soft foam mat.</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="img/feet-r1-back.jpg" width="844" height="1500" loading="lazy" decoding="async"
+           alt="The same robot from behind, with sleeved cables running from its back down each leg to the feet.">
+      <figcaption><span class="fno">Fig. 3.4</span>From behind, with the cabling run down each leg to the feet.</figcaption>
+    </figure>
+  </div>
+
+  <figure class="fig">
+    <img src="img/feet-assembly.jpg" width="1600" height="1150" loading="lazy" decoding="async"
+         alt="The foot partly assembled on a workbench, with two spare waterjet aluminum side plates lying behind it and hand tools around it.">
+    <figcaption><span class="fno">Fig. 3.5</span>Partway through assembly.</figcaption>
+  </figure>
+
+  <figure class="fig">
+    <img src="img/feet-drive-inside.jpg" width="1600" height="989" loading="lazy" decoding="async"
+         alt="The foot with the tread opened up, seen from above: a gearmotor lies along the middle between the two tread rollers and drives one of them through a pair of bevel gears, with a servo mounted beside the motor.">
+    <figcaption><span class="fno">Fig. 3.6</span>Inside the track loop: the gearmotor and its right-angle drive, with the servo beside it.</figcaption>
+  </figure>
+
+  <p>Each foot also has a servo-actuated neodymium magnet to add traction on steel, which lets the robot climb steeper angles than it could without it. On a 30° slope the treads alone give 140 N of friction against 167 N of downhill pull, so the robot slides. The magnets raise that 140 N to 260 N, which is enough to hold. The magnet floats 1.5 mm above the steel, so the treads keep carrying the load.</p>
+
+  <figure class="fig">
+    <img src="img/feet-side-magnet.jpg" width="1600" height="900" loading="lazy" decoding="async"
+         alt="Side view of one foot on the robot: the lightened aluminum side plate with the tread behind it, and a silver block magnet in a black holder hanging below the middle of the plate.">
+    <figcaption><span class="fno">Fig. 3.7</span>Side view on the robot. The magnet is the silver block hanging below the side plate.</figcaption>
+  </figure>
+
+  <figure class="fig sheet">
+    <img src="img/feet-cad-side.jpg" width="1586" height="576" loading="lazy" decoding="async"
+         alt="CAD side view of the foot with the near side plate hidden: the tread wraps two sprockets, a motor sits between them above a row of rollers, and a servo with a linkage holds a block on a slotted bracket at the bottom.">
+    <figcaption><span class="fno">Fig. 3.8</span>CAD side view with the near plate hidden: the tread and its drive, and the servo linkage that moves the magnet.</figcaption>
+  </figure>
+
+  <div class="fig-row">
+    <figure class="fig sheet">
+      <img src="img/feet-cad-1.jpg" width="1600" height="1127" loading="lazy" decoding="async"
+           alt="CAD of one foot: a tread belt on sprockets at either end inside a frame of lightened side plates and a top plate.">
+      <figcaption><span class="fno">Fig. 3.9</span>CAD of the full foot, with the lightened side plates and top plate on.</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="img/feet-bench-34.jpg" width="1600" height="1127" loading="lazy" decoding="async"
+           alt="One built foot on a workbench from a three-quarter view, with the tread, lightened side plates and electronics visible.">
+      <figcaption><span class="fno">Fig. 3.10</span>A built foot from the same angle, with the motor controller mounted at one end.</figcaption>
+    </figure>
+  </div>
+
+  <p>This is a work in progress. Both feet are built and on the robot, and more photos are coming.</p>
+</article>
+
+<nav class="pager" aria-label="More projects">
+  <a class="prev" href="teleoperation.html" rel="prev"><span class="dir">Previous</span> <span class="name">02 Teleoperation Framework</span></a>
+  <a class="all" href="index.html#projects">All projects</a>
+  <a class="next" href="octocanum.html" rel="next"><span class="dir">Next</span> <span class="name">04 Octocanum Drivetrain</span></a>
+</nav>
+
+</main>
+
+<footer class="wrap foot">
+  <div class="foot-in">
+  <p>Harish Pravin</p>
+  <ul class="contact">
+    <li><a href="mailto:harish2pravin@gmail.com">harish2pravin@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/harish-mit">LinkedIn</a></li>
+    <li><a href="https://github.com/harivin">GitHub</a></li>
+  </ul>
+  <p class="updated">Last updated December 2026</p>
+  </div>
+</footer>
+</body>
+</html>
